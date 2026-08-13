@@ -205,6 +205,93 @@ Replace images in `public/images/products/` (or `public/images/newproductimages/
 
 ---
 
+## 🏞️ How to add or edit gallery photos
+
+The `/gallery` page (`app/gallery/page.tsx`) showcases real warehouse and product photos. All gallery images live in **one folder** and are listed in **one config file** — so adding, removing or re-ordering photos is a single-file edit.
+
+### Folder layout
+
+```
+public/
+  images/
+    gallery/
+      warehouse-01.jpg       ← drop new files here
+      warehouse-02.jpg
+      products-01.jpg
+      team-01.jpg
+      delivery-01.jpg
+      …
+```
+
+### Config file: `lib/gallery.ts`
+
+Every photo referenced by the page comes from the `GALLERY_GROUPS` array in `lib/gallery.ts`. The array has four logical groups: **`warehouse`**, **`products`**, **`team`**, **`delivery`**. Each group holds an `images` array of `{ src, alt, caption }` objects.
+
+```ts
+// lib/gallery.ts
+export const GALLERY_GROUPS = [
+  {
+    id: 'warehouse',
+    title: 'Our Warehouse',
+    description: 'Real photos from our Pune warehouse…',
+    images: [
+      {
+        src: '/images/gallery/warehouse-01.jpg',
+        alt: 'Pune warehouse exterior with loading bay',
+        caption: 'Pune warehouse — main loading bay',
+      },
+      // add more here…
+    ],
+  },
+  // …other groups
+];
+```
+
+### Step-by-step: add a new photo
+
+1. **Drop the file** into `public/images/gallery/` using a lowercase, hyphenated filename (e.g. `warehouse-04.jpg`).
+2. **Add an entry** to the matching group in `lib/gallery.ts`:
+   ```ts
+   {
+     src: '/images/gallery/warehouse-04.jpg',
+     alt: 'Newly arrived shipment of 1.5 ton split ACs',
+     caption: 'New shipment — 1.5T split ACs',
+   }
+   ```
+3. **Save** `lib/gallery.ts`. The `/gallery` page picks it up on the next request (no rebuild needed during `npm run dev`).
+
+### Step-by-step: replace an existing photo
+
+1. Drop the replacement file into `public/images/gallery/` with the **same filename** as the old one (e.g. overwrite `warehouse-01.jpg`). Done — no code change required.
+2. If you also want to update the caption, edit the matching entry in `lib/gallery.ts`.
+
+### Step-by-step: remove a photo
+
+- Delete the file from `public/images/gallery/` **and** remove the matching object from the `images` array in `lib/gallery.ts`. (The page will show a "No photos" placeholder if you remove all images from a group.)
+
+### Image guidelines
+
+| Property | Recommendation |
+| -------- | -------------- |
+| Width    | **1600 px** or wider (full-screen viewing). |
+| Format   | **JPEG** for photos, PNG for cut-outs. |
+| File size| ≤ **500 KB** per image. |
+| Naming   | Lowercase, hyphen-separated, no spaces. Match the existing prefix (`warehouse-`, `products-`, `team-`, `delivery-`). |
+| Alt text | **Always required** — describe what's actually in the frame for screen-readers and SEO. |
+| Caption  | Short, factual line shown below the photo on `/gallery`. |
+
+### Add a whole new group
+
+To introduce a new section on the gallery page (e.g. "Customer Events"):
+
+1. Create a new array entry in `GALLERY_GROUPS` with a unique `id` (kebab-case) and a `title`.
+2. Add an icon mapping in `app/gallery/page.tsx` → `iconForGroup` if you want a section icon other than the default camera.
+3. Drop images into `public/images/gallery/` and list them under the new group.
+
+> The page iterates over `GALLERY_GROUPS` in order — re-order the array to re-order the sections on the page.
+
+---
+
 ## 📐 Image dimension & size spec (drop-in replacements)
 
 Every image slot on the site has a fixed aspect-ratio container so you can use any image with **identical proportions** and it will fit pixel-perfect. Keep the source file ≤ 200 KB for fast LCP. Format: **PNG** for logos & line-art, **JPEG/WebP** for product photos (the site will auto-convert via Next/Image).

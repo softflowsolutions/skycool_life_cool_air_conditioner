@@ -9,7 +9,7 @@ const features = [
   {
     icon: Truck,
     title: 'Free Delivery & Installation',
-    description: 'Same-day delivery in metros. Free installation included.',
+    description: 'Same-day delivery in metros. Installation charges applicable.',
   },
   {
     icon: Shield,

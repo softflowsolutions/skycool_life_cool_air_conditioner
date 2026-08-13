@@ -99,7 +99,7 @@ export default function AboutPage() {
               <p>
                 That&apos;s why we started {SITE_CONFIG.name}. We believe everyone deserves comfort. Our
                 rental plans start at just ₹599/month — less than the cost of a dinner for two — and
-                include free delivery, installation, and maintenance.
+                include maintenance. Charges applicable on delivery and installation.
               </p>
               <p>
                 Whether you&apos;re a student in a PG, a young professional in a rented apartment, or a
@@ -185,7 +185,7 @@ export default function AboutPage() {
                 idx % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'
               }`}
             >
-              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent shadow-md flex items-center justify-center text-brand text-xs font-bold relative z-10">
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent shadow-md flex items-center justify-center text-white text-xs font-bold relative z-10">
                 ✓
               </div>
               <div

@@ -1,7 +1,7 @@
 import { Truck, Wrench, MapPin, Headphones, RotateCcw, ShieldCheck } from 'lucide-react';
 
 const includes = [
-  { icon: Truck, text: 'Free delivery & installation' },
+  { icon: Truck, text: 'Delivery & installation (charges applicable)' },
   { icon: Wrench, text: 'Free maintenance during rental' },
   { icon: MapPin, text: 'Free relocation within city' },
   { icon: Headphones, text: '24/7 customer support' },
@@ -15,6 +15,9 @@ export function WhatsIncluded() {
       <h3 className="font-semibold text-lg text-gray-900 mb-4">
         What&apos;s Included
       </h3>
+      <div className="mb-4 rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
+        Charges applicable on delivery and installation.
+      </div>
       <ul className="space-y-2.5">
         {includes.map((item, idx) => {
           const Icon = item.icon;

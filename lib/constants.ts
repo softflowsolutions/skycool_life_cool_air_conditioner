@@ -1,15 +1,15 @@
 export const SITE_CONFIG = {
-  name: 'Rent BigBazar',
-  shortName: 'Rent BigBazar',
-  tagline: 'Rent BigBazar — Rent More, Save More',
+  name: 'Life Cool Air Conditioner',
+  shortName: 'Life Cool AC',
+  tagline: 'Life Cool Air Conditioner — Cool Comfort, On Demand',
   description:
-    'Rent ACs and home appliances across India with Rent BigBazar. Window, split, inverter, tower, cassette and ductable ACs on affordable monthly plans. Zero deposit, free delivery and installation.',
-  url: 'https://rentbigbazar.com',
-  email: 'support@rentbigbazar.com',
-  adminEmail: 'support@rentbigbazar.com',
+    'Rent ACs and home appliances across India with Life Cool Air Conditioner. Window, split, inverter, tower, cassette and ductable ACs on affordable monthly plans. Zero deposit. Charges applicable on delivery and installation.',
+  url: 'https://lifecoolairconditioner.com',
+  email: 'support@lifecoolairconditioner.com',
+  adminEmail: 'support@lifecoolairconditioner.com',
   // Single business contact number — used site-wide for both call & WhatsApp.
-  phone: '+918806241430',
-  whatsapp: '918806241430',
+  phone: '+918421122153',
+  whatsapp: '918421122153',
   address: 'Mezbaan Bakery, Near Durrani Complex, Saibaba Nagar, Kondhwa, Pune, Maharashtra 411048',
   workingHours: 'Mon - Sun: 8:00 AM - 10:00 PM',
   googleMaps: 'https://maps.app.goo.gl/3WzmMsVVvt83mQuv9?g_st=awb',
@@ -19,11 +19,11 @@ export const SITE_CONFIG = {
   areasServed: ['Pune', 'Mumbai', 'Bangalore', 'Delhi NCR', 'Hyderabad', 'Chennai'],
   cities: ['Pune'],
   socials: {
-    youtube: 'https://youtube.com/@rentbigbazar',
+    youtube: 'https://youtube.com/@lifecoolairconditioner',
     justdial: 'https://jsdl.in/RSL-UTD1785219025',
     googleMaps: 'https://maps.app.goo.gl/3WzmMsVVvt83mQuv9?g_st=awb',
     linkedin:
-      'https://www.linkedin.com/company/rentbigbazar',
+      'https://www.linkedin.com/company/lifecoolairconditioner',
   },
   developer: {
     name: 'Softflow Solutions',
@@ -35,6 +35,7 @@ export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Rent', href: '/rent' },
   { label: 'Service', href: '/service' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];

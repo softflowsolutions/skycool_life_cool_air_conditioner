@@ -168,7 +168,7 @@ Sent from: Rent BigBazar website`;
                 </a>
                 <a
                   href={generateCallLink(SITE_CONFIG.phone)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-brand rounded-xl px-4 py-3 font-bold text-sm transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white -gonerounded-xl px-4 py-3 font-bold text-sm transition-colors"
                 >
                   <Phone className="h-4 w-4" />
                   Call Now

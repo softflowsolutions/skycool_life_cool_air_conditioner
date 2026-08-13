@@ -49,13 +49,13 @@ export default function NotFound() {
             </Link>
             <Link
               href="/service/ac"
-              className="text-sm px-3 py-2 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 font-medium transition-colors"
+              className="text-sm px-3 py-2 rounded-lg bg-accent-50 hover:bg-accent-100 text-accent-700 font-medium transition-colors"
             >
               AC Service
             </Link>
             <Link
               href="/contact"
-              className="text-sm px-3 py-2 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 font-medium transition-colors"
+              className="text-sm px-3 py-2 rounded-lg bg-accent-50 hover:bg-accent-100 text-accent-700 font-medium transition-colors"
             >
               Contact Us
             </Link>

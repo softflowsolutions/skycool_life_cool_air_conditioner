@@ -392,7 +392,7 @@ export function EnquiryForm({
                       className={cn(
                         'px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border-2',
                         form.duration === d.value.toString()
-                          ? 'bg-accent text-brand border-transparent'
+                          ? 'bg-accent text-white -goneborder-transparent'
                           : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400'
                       )}
                     >

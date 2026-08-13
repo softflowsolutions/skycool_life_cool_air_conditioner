@@ -268,7 +268,7 @@ export function PWAInstallModal() {
                 className={cn(
                   'flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-bold text-sm transition',
                   installable
-                    ? 'bg-accent text-brand hover:bg-accent-dark shadow-md hover:shadow-lg'
+                    ? 'bg-accent text-white -gonehover:bg-accent-dark shadow-md hover:shadow-lg'
                     : 'bg-gray-100 text-gray-500 cursor-not-allowed border border-gray-200'
                 )}
               >

@@ -122,7 +122,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-accent text-brand hover:bg-accent-dark hover:shadow-lg focus:ring-accent px-5 py-2.5 sm:px-6 sm:py-3;
+    @apply btn bg-accent text-white hover:bg-accent-dark hover:shadow-lg focus:ring-accent px-5 py-2.5 sm:px-6 sm:py-3;
   }
 
   .btn-secondary {
@@ -130,7 +130,7 @@
   }
 
   .btn-accent {
-    @apply btn bg-accent text-brand hover:bg-accent-dark hover:shadow-lg focus:ring-accent px-5 py-2.5 sm:px-6 sm:py-3;
+    @apply btn bg-accent text-white hover:bg-accent-dark hover:shadow-lg focus:ring-accent px-5 py-2.5 sm:px-6 sm:py-3;
   }
 
   .btn-whatsapp {
@@ -168,7 +168,7 @@
   }
 
   .badge-accent {
-    @apply badge bg-orange-100 text-orange-700;
+    @apply badge bg-accent-50 text-accent-700;
   }
 
   /* Skeleton loader */

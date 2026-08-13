@@ -24,13 +24,13 @@ export function HeroBanner() {
             </h1>
 
             <p className="text-base sm:text-lg text-gray-600 mb-6 lg:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Rent AC & Fridge starting at ₹599/month. Free delivery & installation. No hidden charges.
+              Rent AC & Fridge starting at ₹599/month. Charges applicable on delivery and installation. No hidden charges.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-6">
               <Link
                 href="/rent"
-                className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-brand rounded-lg px-6 py-3 font-bold text-sm transition-colors shadow-md hover:shadow-lg"
+                className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white -gonerounded-lg px-6 py-3 font-bold text-sm transition-colors shadow-md hover:shadow-lg"
               >
                 <Snowflake className="h-4 w-4" />
                 Rent Now
@@ -70,7 +70,7 @@ export function HeroBanner() {
               </a>
               <a
                 href={generateCallLink(SITE_CONFIG.phone)}
-                className="flex-1 max-w-[160px] inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-brand rounded-lg px-4 py-2.5 font-bold text-sm"
+                className="flex-1 max-w-[160px] inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white -gonerounded-lg px-4 py-2.5 font-bold text-sm"
               >
                 <Phone className="h-4 w-4" />
                 Call Now

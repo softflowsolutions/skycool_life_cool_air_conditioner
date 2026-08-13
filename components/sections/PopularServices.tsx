@@ -27,7 +27,7 @@ export function PopularServices({ services }: PopularServicesProps) {
       <div className="container-app">
         <div className="flex items-end justify-between mb-6 lg:mb-8 gap-4">
           <div>
-            <p className="text-sm font-semibold text-orange-600 uppercase tracking-wider mb-2 flex items-center gap-2">
+            <p className="text-sm font-semibold text-accent-600 uppercase tracking-wider mb-2 flex items-center gap-2">
               <Wrench className="h-4 w-4" />
               Expert Services
             </p>
@@ -52,7 +52,7 @@ export function PopularServices({ services }: PopularServicesProps) {
             </button>
             <Link
               href="/service"
-              className="text-sm font-semibold text-orange-600 hover:text-orange-700 flex items-center gap-1"
+              className="text-sm font-semibold text-accent-600 hover:text-accent-700 flex items-center gap-1"
             >
               View All
               <ArrowRight className="h-4 w-4" />
