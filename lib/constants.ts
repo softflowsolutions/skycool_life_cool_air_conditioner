@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   email: 'support@lifecoolairconditioner.com',
   adminEmail: 'support@lifecoolairconditioner.com',
   // Single business contact number — used site-wide for both call & WhatsApp.
-  phone: '+918421122153',
-  whatsapp: '918421122153',
+  phone: '+919975551431',
+  whatsapp: '919975551431',
   address: 'Mezbaan Bakery, Near Durrani Complex, Saibaba Nagar, Kondhwa, Pune, Maharashtra 411048',
   workingHours: 'Mon - Sun: 8:00 AM - 10:00 PM',
   googleMaps: 'https://maps.app.goo.gl/3WzmMsVVvt83mQuv9?g_st=awb',
