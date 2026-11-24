@@ -27,6 +27,32 @@ export function ServiceBookingForm({ service }: ServiceBookingFormProps) {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  if (service.comingSoon) {
+    return (
+      <div className="max-w-3xl mx-auto bg-gray-50 rounded-2xl p-6 sm:p-8 border-2 border-dashed border-gray-300 text-center space-y-4 shadow-sm">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">
+          <Calendar className="h-3.5 w-3.5" />
+          Coming Soon
+        </div>
+        <h3 className="font-display font-bold text-xl sm:text-2xl text-gray-800">
+          Service Bookings Opening Soon
+        </h3>
+        <p className="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
+          <strong>{service.name}</strong> is currently being prepared for our online service catalog. Online booking and instant appointment generation are temporarily disabled for this service.
+        </p>
+        <div className="pt-2 max-w-xs mx-auto">
+          <button
+            type="button"
+            disabled
+            className="w-full inline-flex items-center justify-center gap-2 bg-gray-200 text-gray-400 border border-gray-300 rounded-xl px-6 py-3.5 font-bold text-base cursor-not-allowed select-none opacity-60"
+          >
+            Booking Unavailable
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const update = (key: keyof typeof form, value: string) => {
     setForm((p) => ({ ...p, [key]: value }));
     if (errors[key]) setErrors((p) => ({ ...p, [key]: '' }));
@@ -54,7 +80,7 @@ export function ServiceBookingForm({ service }: ServiceBookingFormProps) {
     await new Promise((r) => setTimeout(r, 1000));
     setLoading(false);
 
-    const message = `Hi Rent BigBazar! 🛠️
+    const message = `Hi ${SITE_CONFIG.name}! 🛠️
 
 SERVICE BOOKING
 
@@ -70,7 +96,7 @@ SERVICE BOOKING
 Please confirm appointment.
 
 ---
-Sent from: Rent BigBazar website`;
+Sent from: ${SITE_CONFIG.name} website`;
 
     window.open(generateWhatsAppLink(message, SITE_CONFIG.whatsapp), '_blank');
     success('Booking request sent!', 'Our team will contact you soon to confirm your appointment.');

@@ -1,3 +1,12 @@
+export interface RentalPackage {
+  durationMonths: number;
+  label: string;
+  price: number;
+  monthlyEquivalent?: number;
+  notes?: string;
+  isPopular?: boolean;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -15,6 +24,11 @@ export interface Product {
     halfYearly: number;
     yearly: number;
   };
+  rentalPackages?: RentalPackage[];
+  dailyPrice?: number | string;
+  priceNotes?: string;
+  shippingNote?: string;
+  comingSoon?: boolean;
   deposit: number;
   rating: number;
   reviewCount: number;
@@ -84,6 +98,8 @@ export interface Service {
   warranty: string;
   rating: number;
   reviewCount: number;
+  comingSoon?: boolean;
+  notes?: string;
 }
 
 export interface Testimonial {

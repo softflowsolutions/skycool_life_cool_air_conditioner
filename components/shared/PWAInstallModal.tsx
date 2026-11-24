@@ -232,7 +232,7 @@ export function PWAInstallModal() {
             </div>
             <div className="min-w-0">
               <p className="text-[10px] sm:text-xs uppercase tracking-widest text-white/80 font-semibold">
-                Rent BigBazar
+                Life Cool Air Conditioner
               </p>
               <h2
                 id="pwa-modal-title"

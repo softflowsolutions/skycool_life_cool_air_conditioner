@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     'rent AC Delhi',
     'rent AC Mumbai',
     'rent AC Bangalore',
-    'Rent BigBazar',
+    'Life Cool Air Conditioner',
   ],
   authors: [{ name: SITE_CONFIG.name }],
   creator: SITE_CONFIG.name,

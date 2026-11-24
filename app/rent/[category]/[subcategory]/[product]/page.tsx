@@ -107,13 +107,36 @@ export default function ProductDetailPage({ params }: PageProps) {
       </section>
 
       <section id="enquiry" className="container-app py-8 lg:py-12">
-        <EnquiryForm
-          defaultCategory="rent"
-          defaultSubCategory={product.subCategory}
-          defaultProduct={product.name}
-          defaultParentCategory={product.category}
-          hideCategory
-        />
+        {product.comingSoon ? (
+          <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-center max-w-2xl mx-auto space-y-3">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">
+              Enquiry Form Disabled
+            </span>
+            <h3 className="text-xl font-bold text-gray-800">
+              Enquiries Are Closed For This Product
+            </h3>
+            <p className="text-sm text-gray-500 max-w-md mx-auto">
+              {product.name} is marked as Coming Soon. We are not accepting rental enquiries or bookings for this model at the moment.
+            </p>
+            <div className="pt-2">
+              <button
+                type="button"
+                disabled
+                className="px-6 py-3 rounded-xl bg-gray-200 text-gray-400 font-bold text-sm cursor-not-allowed border border-gray-300 select-none opacity-60"
+              >
+                Enquiry Disabled (Coming Soon)
+              </button>
+            </div>
+          </div>
+        ) : (
+          <EnquiryForm
+            defaultCategory="rent"
+            defaultSubCategory={product.subCategory}
+            defaultProduct={product.name}
+            defaultParentCategory={product.category}
+            hideCategory
+          />
+        )}
       </section>
 
       <RelatedProducts products={related} />

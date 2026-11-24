@@ -1,45 +1,92 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Minus, Plus, Phone, MapPin, Calendar, ShieldCheck, MessageCircle } from 'lucide-react';
+import { Minus, Plus, Phone, MapPin, Calendar, ShieldCheck, MessageCircle, AlertCircle, Clock } from 'lucide-react';
 import type { Product } from '@/types';
-import { CITIES } from '@/lib/constants';
+import { CITIES, SITE_CONFIG } from '@/lib/constants';
 import { cn, formatPrice, generateWhatsAppLink, generateCallLink } from '@/lib/utils';
-import { SITE_CONFIG } from '@/lib/constants';
 
 interface ConfigurationFormProps {
   product: Product;
 }
 
 export function ConfigurationForm({ product }: ConfigurationFormProps) {
-  const [duration, setDuration] = useState<3 | 6 | 12 | 1>(3);
+  // If product is Coming Soon, render disabled view (no enquiry generation, grayed out buttons)
+  if (product.comingSoon) {
+    return (
+      <div className="bg-gray-50 rounded-2xl p-6 sm:p-8 border-2 border-dashed border-gray-300 text-center space-y-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">
+          <Clock className="h-3.5 w-3.5" />
+          Coming Soon
+        </div>
+        <h3 className="font-display font-bold text-xl sm:text-2xl text-gray-800">
+          Enquiries & Bookings Currently Unavailable
+        </h3>
+        <p className="text-sm text-gray-600 max-w-lg mx-auto leading-relaxed">
+          <strong>{product.name}</strong> is currently arriving in our catalog. Rental configuration, online booking, and enquiry submissions are temporarily closed for this item.
+        </p>
+
+        {/* Grayed out disabled action buttons */}
+        <div className="pt-2 max-w-md mx-auto space-y-2.5">
+          <button
+            type="button"
+            disabled
+            className="w-full inline-flex items-center justify-center gap-2 bg-gray-200 text-gray-400 border border-gray-300 rounded-xl px-6 py-3.5 font-bold text-base cursor-not-allowed select-none opacity-60"
+          >
+            <MessageCircle className="h-5 w-5" />
+            Order on WhatsApp (Disabled)
+          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center justify-center gap-2 bg-gray-100 text-gray-400 border border-gray-200 rounded-xl px-4 py-3 font-bold text-sm cursor-not-allowed select-none opacity-60"
+            >
+              <Phone className="h-4 w-4" />
+              Call (Disabled)
+            </button>
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center justify-center gap-2 bg-gray-100 text-gray-400 border border-gray-200 rounded-xl px-4 py-3 font-bold text-sm cursor-not-allowed select-none opacity-60"
+            >
+              <Calendar className="h-4 w-4" />
+              Enquiry Closed
+            </button>
+          </div>
+        </div>
+        <div className="text-xs text-gray-500 pt-1 flex items-center justify-center gap-1.5">
+          <AlertCircle className="h-3.5 w-3.5 text-gray-400" />
+          Buttons are disabled because this product is marked Coming Soon.
+        </div>
+      </div>
+    );
+  }
+
+  // Active product rental packages from price sheet
+  const packages = product.rentalPackages && product.rentalPackages.length > 0
+    ? product.rentalPackages
+    : [
+        { label: '1 Month', price: product.pricing.monthly, durationMonths: 1 },
+        { label: '3 Months', price: product.pricing.quarterly, durationMonths: 3 },
+        { label: '6 Months', price: product.pricing.halfYearly, durationMonths: 6 },
+        { label: '12 Months', price: product.pricing.yearly, durationMonths: 12 },
+      ];
+
+  const [selectedIdx, setSelectedIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [city, setCity] = useState(CITIES[0]);
   const [agreed, setAgreed] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const durationPricing = {
-    1: product.pricing.monthly,
-    3: product.pricing.quarterly,
-    6: product.pricing.halfYearly,
-    12: product.pricing.yearly,
-  };
-
-  const total = useMemo(() => durationPricing[duration] * quantity, [duration, quantity, durationPricing]);
-  const monthlyTotal = useMemo(() => Math.round(total / duration), [total, duration]);
-  const savings = useMemo(
-    () => product.pricing.monthly * duration * quantity - total,
-    [product.pricing.monthly, duration, quantity, total]
+  const selectedPkg = packages[selectedIdx] || packages[0];
+  const total = useMemo(() => selectedPkg.price * quantity, [selectedPkg, quantity]);
+  const monthlyTotal = useMemo(
+    () => Math.round(total / (selectedPkg.durationMonths || 1)),
+    [total, selectedPkg]
   );
 
-  const durations = [
-    { value: 1 as const, label: '1 Month' },
-    { value: 3 as const, label: '3 Months' },
-    { value: 6 as const, label: '6 Months' },
-    { value: 12 as const, label: '12 Months' },
-  ];
-
-  const whatsappMessage = `Hi Rent BigBazar Team! 🧊
+  const whatsappMessage = `Hi ${SITE_CONFIG.name} Team! 🧊
 
 I want to rent the following:
 
@@ -47,15 +94,16 @@ I want to rent the following:
 🏷️ Brand: ${product.brand}
 📊 Capacity: ${product.capacity}
 🔢 Quantity: ${quantity}
-⏱️ Duration: ${duration} ${duration === 1 ? 'Month' : 'Months'}
+⏱️ Package: ${selectedPkg.label}
 📍 City: ${city}
-💰 Estimated Total: ${formatPrice(total)}
-📅 Monthly: ${formatPrice(monthlyTotal)}
+💰 Total Package: ${formatPrice(total)}
+📅 Monthly Equivalent: ${formatPrice(monthlyTotal)}
+${product.shippingNote ? `🚚 Note: ${product.shippingNote}` : ''}
 
 Please confirm availability and share payment details.
 
 ---
-Sent from: Rent BigBazar website`;
+Sent from: ${SITE_CONFIG.name} website`;
 
   const handleWhatsApp = () => {
     if (!agreed) {
@@ -71,29 +119,49 @@ Sent from: Rent BigBazar website`;
       <div>
         <h3 className="font-display font-bold text-lg text-gray-900 mb-3">Configure Your Rental</h3>
 
-        {/* Duration */}
+        {/* Package Selection */}
         <div>
           <label className="text-xs uppercase tracking-wider font-semibold text-gray-500 mb-2 block">
-            Rental Duration
+            Rental Package
           </label>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {durations.map((d) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {packages.map((pkg, idx) => (
               <button
-                key={d.value}
-                onClick={() => setDuration(d.value)}
+                key={idx}
+                type="button"
+                onClick={() => setSelectedIdx(idx)}
                 className={cn(
-                  'px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border-2',
-                  duration === d.value
-                    ? 'bg-accent text-white -goneborder-transparent'
+                  'px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border-2 text-center',
+                  selectedIdx === idx
+                    ? 'bg-accent text-white border-transparent shadow-sm'
                     : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400'
                 )}
               >
-                {d.label}
+                <div>{pkg.label}</div>
+                <div className="text-[11px] opacity-80 mt-0.5">
+                  {formatPrice(pkg.price)}
+                </div>
               </button>
             ))}
           </div>
         </div>
       </div>
+
+      {/* Daily Rental Note if applicable */}
+      {product.dailyPrice && (
+        <div className="bg-sky-50 border border-sky-200 text-sky-800 rounded-xl p-3 text-xs flex items-center gap-2">
+          <Calendar className="h-4 w-4 text-sky-600 flex-shrink-0" />
+          <span>
+            Need this on a daily basis? Daily rental is available at{' '}
+            <strong>
+              {typeof product.dailyPrice === 'number'
+                ? `₹${product.dailyPrice.toLocaleString('en-IN')}/day`
+                : product.dailyPrice}
+            </strong>
+            . Select your package above or reach us on WhatsApp.
+          </span>
+        </div>
+      )}
 
       {/* Quantity */}
       <div>
@@ -102,6 +170,7 @@ Sent from: Rent BigBazar website`;
         </label>
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             disabled={quantity <= 1}
             className="h-10 w-10 rounded-xl bg-gray-100 hover:bg-gray-200 disabled:opacity-40 flex items-center justify-center text-gray-700"
@@ -114,6 +183,7 @@ Sent from: Rent BigBazar website`;
             <span className="text-xs text-gray-500 ml-2">units</span>
           </div>
           <button
+            type="button"
             onClick={() => setQuantity((q) => Math.min(10, q + 1))}
             disabled={quantity >= 10}
             className="h-10 w-10 rounded-xl bg-gray-100 hover:bg-gray-200 disabled:opacity-40 flex items-center justify-center text-gray-700"
@@ -151,15 +221,15 @@ Sent from: Rent BigBazar website`;
 
       {/* Price Summary */}
       <div className="bg-gray-900 rounded-2xl p-4 sm:p-5 text-white">
-        <div className="flex justify-between items-baseline mb-2">
-          <span className="text-sm opacity-90">Total for {duration} {duration === 1 ? 'month' : 'months'}</span>
+        <div className="flex justify-between items-baseline mb-1.5">
+          <span className="text-sm opacity-90">Total for {selectedPkg.label} ({quantity} {quantity === 1 ? 'unit' : 'units'})</span>
           <span className="font-display text-2xl sm:text-3xl font-extrabold">{formatPrice(total)}</span>
         </div>
         <div className="flex justify-between items-center text-xs sm:text-sm opacity-90">
-          <span>≈ {formatPrice(monthlyTotal)}/month</span>
-          {savings > 0 && (
-            <span className="bg-white/20 px-2 py-0.5 rounded-full font-bold">
-              You save {formatPrice(savings)}
+          <span>≈ {formatPrice(monthlyTotal)}/month per unit</span>
+          {product.deposit === 0 && (
+            <span className="bg-white/20 px-2 py-0.5 rounded-full font-bold text-[11px]">
+              Zero Deposit
             </span>
           )}
         </div>
@@ -168,6 +238,7 @@ Sent from: Rent BigBazar website`;
       {/* CTA Buttons */}
       <div className="space-y-2.5">
         <button
+          type="button"
           onClick={handleWhatsApp}
           className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white rounded-xl px-6 py-3.5 font-bold text-base shadow-md transition-all active:scale-[0.98]"
         >
@@ -177,7 +248,7 @@ Sent from: Rent BigBazar website`;
         <div className="grid grid-cols-2 gap-2">
           <a
             href={generateCallLink(SITE_CONFIG.phone)}
-            className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white -gonerounded-xl px-4 py-3 font-bold text-sm shadow-md transition-all"
+            className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white rounded-xl px-4 py-3 font-bold text-sm shadow-md transition-all"
           >
             <Phone className="h-4 w-4" />
             Call Now

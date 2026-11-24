@@ -1,6 +1,6 @@
-# Rent BigBazar — Rental & Service Platform
+# Life Cool Air Conditioner — Rental & Service Platform
 
-A modern, mobile-first Next.js 14 web application for **Rent BigBazar** — India's home-appliance-rental & service business. PWA-ready, zero-backend (orders flow via WhatsApp & Call), Resend-backed enquiry form, and a full SEO stack.
+A modern, mobile-first Next.js 14 web application for **Life Cool Air Conditioner** — India's home-appliance-rental & service business. PWA-ready, zero-backend (orders flow via WhatsApp & Call), Resend-backed enquiry form, and a full SEO stack.
 
 This README is the **operations manual**. If you're changing the brand, prices, contact info, theme colors, images, or content — start here, then edit the file indicated in each section. Every change is one file away.
 
@@ -34,9 +34,9 @@ Visit `http://localhost:3000`.
 
 ```ts
 export const SITE_CONFIG = {
-  name:           'Rent BigBazar',                              // header + footer + meta
-  shortName:      'Rent BigBazar',                              // PWA manifest
-  tagline:        'Rent BigBazar — Rent More, Save More',       // meta title
+  name:           'Life Cool Air Conditioner',                              // header + footer + meta
+  shortName:      'Life Cool Air Conditioner',                              // PWA manifest
+  tagline:        'Life Cool Air Conditioner — Rent More, Save More',       // meta title
   description:    'Rent AC and home appliances in India …',   // meta description
   url:            'https://rentbigbazar.com',                   // canonical + OG site URL
   email:          'support@rentbigbazar.com',                   // contact, mailto links
@@ -173,7 +173,7 @@ Default `<site>/og-image.jpg` (1200 × 630 JPEG, < 300 KB). Update the URL in `l
 
 ### Quick wins for ranking
 
-- Each page title: `<Page Title> — Rent BigBazar` (already in helpers).
+- Each page title: `<Page Title> — Life Cool Air Conditioner` (already in helpers).
 - Each page description: 140–160 chars, includes city + intent phrase.
 - Keywords: keep each page's `keywords` ≤ 15 phrases to avoid "keyword stuffing" penalties.
 - Every page links back to `/` via the header — automatically included.
@@ -439,6 +439,13 @@ export const DURATIONS = [
 
 The PRICING_OBJECTS map (`{ 1, 3, 6, 12 }`) is computed automatically; you only need to update the `base` and `perCapacity`.
 
+**Fixed plan prices (Oct 2025):** `PRICE_OVERRIDES` in `lib/data.ts` holds per
+`(sub-category × capacity)` totals (e.g. Split 1T = 12500 / 15000 / 18500 for
+3 / 6 / 12 months) that bypass the formula — brand-agnostic, so one entry
+covers every brand. Fridge / washer entries also carry the ₹2000 deposit and
+transport-extra flag. If a product's price doesn't move when you edit
+`PRICE_TIERS`, check `PRICE_OVERRIDES` first.
+
 To edit **descriptions / features** of a product sub-type (e.g. all "Split AC" products share one description), edit the `CAT` array entry's `description` and `features` field. To edit a single specific product's copy, add it as an explicit override in the `PRODUCTS` array.
 
 Service pricing: each service in `SERVICES` has `startingPrice`. Change that number directly.
@@ -475,7 +482,7 @@ After submitting the form, the API returns a success envelope and the React clie
 `components/layout/Header.tsx` — order on mobile:
 
 1. **Logo (left corner)** — small `Image` of `/images/logo/logo1.png`
-2. **Brand text (center)** — `text-brand` (the primary theme color), reads **"Rent BigBazar"**
+2. **Brand text (center)** — `text-brand` (the primary theme color), reads **"Life Cool Air Conditioner"**
 3. **Menu trigger (right)** — `MobileMenu` opens as a bottom drawer with full navigation, social icons (YouTube, LinkedIn, JustDial, Google Maps), address, call & WhatsApp buttons
 
 Desktop layout: logo + wordmark on the left, nav center, Call Now + WhatsApp buttons + mobile trigger on the right.

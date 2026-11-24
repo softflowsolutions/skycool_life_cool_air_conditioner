@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { generateCallLink, generateWhatsAppLink } from '@/lib/utils';
 
 const whatsappMsg =
-  "Hi Rent BigBazar! I'd like to partner with you as a ";
+  "Hi Life Cool Air Conditioner! I'd like to partner with you as a ";
 
 export function PartnerWithUs() {
   return (

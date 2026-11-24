@@ -75,7 +75,7 @@ export function resendConfig():
     to,
     from:
       process.env.RESEND_FROM_EMAIL ||
-      'Rent BigBazar Enquiries <onboarding@resend.dev>',
+      'Life Cool Air Conditioner Enquiries <onboarding@resend.dev>',
     cc: process.env.RESEND_CC_EMAIL || process.env.ADMIN_EMAIL || undefined,
   };
 }
