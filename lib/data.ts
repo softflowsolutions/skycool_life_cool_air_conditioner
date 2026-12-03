@@ -654,272 +654,396 @@ interface Catalog {
 
 const CATALOG: Catalog[] = [
   /* ===== 1. Air Conditioners ===== */
-  { category: 'air-conditioners', sub: 'window-ac', label: 'Window AC', type: 'Window AC', img: IMG.acWindow, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
+  {
+    category: 'air-conditioners', sub: 'window-ac', label: 'Window AC', type: 'Window AC', img: IMG.acWindow, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }],
     brands: ['Voltas', 'LG', 'Samsung', 'Daikin', 'Blue Star', 'Hitachi', 'Panasonic', 'Carrier', 'Lloyd', 'Whirlpool'],
-    features: ['Turbo cooling', 'Anti-bacteria filter', 'Eco-friendly R-32 refrigerant', 'Sleep mode', 'Auto restart'] },
-  { category: 'air-conditioners', sub: 'split-ac', label: 'Split AC', type: 'Split AC', img: IMG.acSplit, img2: IMG.acFallback, energy: '5 Star', warranty: '1 Year',
+    features: ['Turbo cooling', 'Anti-bacteria filter', 'Eco-friendly R-32 refrigerant', 'Sleep mode', 'Auto restart']
+  },
+  {
+    category: 'air-conditioners', sub: 'split-ac', label: 'Split AC', type: 'Split AC', img: IMG.acSplit, img2: IMG.acFallback, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }],
     brands: ['Voltas', 'LG', 'Samsung', 'Daikin', 'Blue Star', 'Hitachi', 'Panasonic', 'Carrier', 'Lloyd', 'Whirlpool'],
-    features: ['Wi-Fi enabled', 'Convertible modes', 'Anti-corrosion copper condenser', 'Turbo cooling', 'Self-clean'] },
-  { category: 'air-conditioners', sub: 'inverter-ac', label: 'Split Inverter AC', type: 'Split Inverter AC', img: IMG.acInverter, img2: IMG.acFallback, energy: '5 Star', warranty: '1 Year',
+    features: ['Wi-Fi enabled', 'Convertible modes', 'Anti-corrosion copper condenser', 'Turbo cooling', 'Self-clean']
+  },
+  {
+    category: 'air-conditioners', sub: 'inverter-ac', label: 'Split Inverter AC', type: 'Split Inverter AC', img: IMG.acInverter, img2: IMG.acFallback, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }],
     brands: ['Voltas', 'LG', 'Samsung', 'Daikin', 'Blue Star', 'Hitachi', 'Panasonic', 'Carrier', 'Lloyd', 'Whirlpool'],
-    features: ['Inverter compressor', '5 Star energy rating', '10-year compressor warranty', 'Wi-Fi smart control', 'Silent operation'] },
-  { category: 'air-conditioners', sub: 'tower-ac', label: 'Tower AC', type: 'Commercial Tower AC', img: IMG.acTower, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
+    features: ['Inverter compressor', '5 Star energy rating', '10-year compressor warranty', 'Wi-Fi smart control', 'Silent operation']
+  },
+  {
+    category: 'air-conditioners', sub: 'tower-ac', label: 'Tower AC', type: 'Commercial Tower AC', img: IMG.acTower, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2 Ton' }, { v: 2.5, l: '2.5 Ton' }, { v: 3, l: '3 Ton' }, { v: 4, l: '4 Ton' }],
     brands: ['Voltas', 'LG', 'Daikin', 'Blue Star', 'Hitachi', 'Carrier'],
-    features: ['Floor-standing design', 'Wide air throw', 'Cools large halls', 'Heavy-duty compressor', 'Remote control'] },
-  { category: 'air-conditioners', sub: 'portable-ac', label: 'Portable AC', type: 'Portable AC', img: IMG.acPortable, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
+    features: ['Floor-standing design', 'Wide air throw', 'Cools large halls', 'Heavy-duty compressor', 'Remote control']
+  },
+  {
+    category: 'air-conditioners', sub: 'portable-ac', label: 'Portable AC', type: 'Portable AC', img: IMG.acPortable, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }],
     brands: ['Blue Star', 'LG', 'Voltas', 'Whirlpool'],
-    features: ['No installation required', 'Self-evaporative', '4-in-1 modes', 'Easy-roll casters', 'Window kit included'] },
-  { category: 'air-conditioners', sub: 'cassette-ac', label: 'Cassette AC', type: 'Cassette AC', img: IMG.acCassette, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
+    features: ['No installation required', 'Self-evaporative', '4-in-1 modes', 'Easy-roll casters', 'Window kit included']
+  },
+  {
+    category: 'air-conditioners', sub: 'cassette-ac', label: 'Cassette AC', type: 'Cassette AC', img: IMG.acCassette, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2 Ton' }, { v: 3, l: '3 Ton' }, { v: 4, l: '4 Ton' }],
     brands: ['Daikin', 'LG', 'Voltas', 'Blue Star', 'Hitachi', 'Carrier'],
-    features: ['4-way air swing', 'Ceiling-mounted', 'Wide airflow coverage', 'Inverter compressor', 'Group control'] },
-  { category: 'air-conditioners', sub: 'ductable-ac', label: 'Ductable AC', type: 'Ductable AC', img: IMG.acDuctable, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
+    features: ['4-way air swing', 'Ceiling-mounted', 'Wide airflow coverage', 'Inverter compressor', 'Group control']
+  },
+  {
+    category: 'air-conditioners', sub: 'ductable-ac', label: 'Ductable AC', type: 'Ductable AC', img: IMG.acDuctable, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2 Ton' }, { v: 3, l: '3 Ton' }, { v: 4, l: '4 Ton' }],
     brands: ['Daikin', 'LG', 'Voltas', 'Blue Star', 'Hitachi', 'Carrier'],
-    features: ['Ducted installation', 'Commercial-grade', 'Quiet operation', 'Remote monitoring', 'Heavy-duty build'] },
+    features: ['Ducted installation', 'Commercial-grade', 'Quiet operation', 'Remote monitoring', 'Heavy-duty build']
+  },
 
   /* ===== 2. Air Coolers ===== */
-  { category: 'air-coolers', sub: 'personal-cooler', label: 'Personal Cooler', type: 'Personal Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '5 Star', warranty: '1 Year',
+  {
+    category: 'air-coolers', sub: 'personal-cooler', label: 'Personal Cooler', type: 'Personal Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 20, l: '20L' }, { v: 25, l: '25L' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells', 'Kenstar', 'Orient'],
-    features: ['Compact design', 'Low power', 'Honeycomb pads', 'Castor wheels', 'Ice chamber'] },
-  { category: 'air-coolers', sub: 'desert-cooler', label: 'Desert Cooler', type: 'Desert Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
+    features: ['Compact design', 'Low power', 'Honeycomb pads', 'Castor wheels', 'Ice chamber']
+  },
+  {
+    category: 'air-coolers', sub: 'desert-cooler', label: 'Desert Cooler', type: 'Desert Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 20, l: '20L' }, { v: 25, l: '25L' }, { v: 30, l: '30L' }, { v: 40, l: '40L' }, { v: 65, l: '65L' }, { v: 80, l: '80L' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells', 'Kenstar', 'Orient'],
-    features: ['High air delivery', 'Wood-wool cooling pads', 'Large tank', 'Auto-fill option', 'Inverter compatible'] },
-  { category: 'air-coolers', sub: 'tower-cooler', label: 'Tower Cooler', type: 'Tower Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
+    features: ['High air delivery', 'Wood-wool cooling pads', 'Large tank', 'Auto-fill option', 'Inverter compatible']
+  },
+  {
+    category: 'air-coolers', sub: 'tower-cooler', label: 'Tower Cooler', type: 'Tower Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 20, l: 'Slim Tower' }, { v: 30, l: 'Premium Tower' }, { v: 40, l: 'Premium Tower+' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells', 'Orient'],
-    features: ['Vertical slim', 'Space-saving', 'Remote control', 'Honeycomb cooling', 'Multi-stage speed'] },
-  { category: 'air-coolers', sub: 'window-cooler', label: 'Window Cooler', type: 'Window Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '3 Star', warranty: '1 Year',
+    features: ['Vertical slim', 'Space-saving', 'Remote control', 'Honeycomb cooling', 'Multi-stage speed']
+  },
+  {
+    category: 'air-coolers', sub: 'window-cooler', label: 'Window Cooler', type: 'Window Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 30, l: 'Plastic Window' }, { v: 50, l: 'Metal Window' }, { v: 70, l: 'Metal Window+' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells', 'Orient'],
-    features: ['Window mounting', 'Powerful airflow', 'Durable body', 'Easy maintenance', 'Multiple speed'] },
-  { category: 'air-coolers', sub: 'commercial-cooler', label: 'Jumbo Cooler', type: 'Jumbo Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '3 Star', warranty: '1 Year',
+    features: ['Window mounting', 'Powerful airflow', 'Durable body', 'Easy maintenance', 'Multiple speed']
+  },
+  {
+    category: 'air-coolers', sub: 'commercial-cooler', label: 'Jumbo Cooler', type: 'Jumbo Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 80, l: '80L Jumbo' }, { v: 90, l: '90L Jumbo' }, { v: 100, l: '100L Jumbo' }, { v: 120, l: '120L Jumbo' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells'],
-    features: ['High-capacity cooling', 'Industrial-grade', 'Wide coverage', 'Heavy-duty motor', 'Continuous operation'] },
-  { category: 'air-coolers', sub: 'smart-air-cooler', label: 'Smart Air Cooler', type: 'Smart Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
+    features: ['High-capacity cooling', 'Industrial-grade', 'Wide coverage', 'Heavy-duty motor', 'Continuous operation']
+  },
+  {
+    category: 'air-coolers', sub: 'smart-air-cooler', label: 'Smart Air Cooler', type: 'Smart Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 40, l: 'WiFi Cooler' }, { v: 60, l: 'Remote Control Cooler' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells'],
-    features: ['Wi-Fi enabled', 'Voice assistant', 'App control', 'Auto humidity control', 'Programmable timer'] },
+    features: ['Wi-Fi enabled', 'Voice assistant', 'App control', 'Auto humidity control', 'Programmable timer']
+  },
 
   /* ===== 3. Washing Machines ===== */
-  { category: 'washing-machines', sub: 'front-load-washer', label: 'Front Load Fully Automatic', type: 'Front Load Fully Automatic', img: IMG.washingFront, img2: IMG.washingFront, energy: '5 Star', warranty: '2 Years',
+  {
+    category: 'washing-machines', sub: 'front-load-washer', label: 'Front Load Fully Automatic', type: 'Front Load Fully Automatic', img: IMG.washingFront, img2: IMG.washingFront, energy: '5 Star', warranty: '2 Years',
     caps: [{ v: 6, l: '6 Kg' }, { v: 7, l: '7 Kg' }, { v: 8, l: '8 Kg' }, { v: 9, l: '9 Kg' }],
     brands: ['LG', 'Samsung', 'IFB', 'Whirlpool', 'Bosch', 'Panasonic', 'Godrej', 'Haier'],
-    features: ['Inverter direct drive', 'Steam wash', 'Anti-bacterial cycle', 'Smart diagnosis', '15+ wash programs'] },
-  { category: 'washing-machines', sub: 'top-load-washer', label: 'Top Load Fully Automatic', type: 'Top Load Fully Automatic', img: IMG.washingTop, img2: IMG.washingTop, energy: '5 Star', warranty: '2 Years',
+    features: ['Inverter direct drive', 'Steam wash', 'Anti-bacterial cycle', 'Smart diagnosis', '15+ wash programs']
+  },
+  {
+    category: 'washing-machines', sub: 'top-load-washer', label: 'Top Load Fully Automatic', type: 'Top Load Fully Automatic', img: IMG.washingTop, img2: IMG.washingTop, energy: '5 Star', warranty: '2 Years',
     caps: [{ v: 6, l: '6 Kg' }, { v: 7, l: '7 Kg' }, { v: 8, l: '8 Kg' }, { v: 10, l: '10 Kg' }],
     brands: ['LG', 'Samsung', 'IFB', 'Whirlpool', 'Bosch', 'Panasonic', 'Godrej', 'Haier'],
-    features: ['Turbo drum', 'Punch+ 3 waterfall', 'Auto tub clean', 'Anti-rust body', 'Smart inverter'] },
-  { category: 'washing-machines', sub: 'semi-automatic-washer', label: 'Semi Automatic', type: 'Semi Automatic', img: IMG.washingSemi, img2: IMG.washingSemi, energy: '4 Star', warranty: '2 Years',
+    features: ['Turbo drum', 'Punch+ 3 waterfall', 'Auto tub clean', 'Anti-rust body', 'Smart inverter']
+  },
+  {
+    category: 'washing-machines', sub: 'semi-automatic-washer', label: 'Semi Automatic', type: 'Semi Automatic', img: IMG.washingSemi, img2: IMG.washingSemi, energy: '4 Star', warranty: '2 Years',
     caps: [{ v: 6.5, l: '6.5 Kg' }, { v: 7.5, l: '7.5 Kg' }, { v: 8, l: '8 Kg' }, { v: 9, l: '9 Kg' }],
     brands: ['LG', 'Samsung', 'Whirlpool', 'Panasonic', 'Godrej', 'Haier'],
-    features: ['Two-tub design', 'High spin motor', 'Lint filter', 'Buzzer end indicator', 'Rust-proof body'] },
+    features: ['Two-tub design', 'High spin motor', 'Lint filter', 'Buzzer end indicator', 'Rust-proof body']
+  },
 
   /* ===== 4. Refrigerators ===== */
-  { category: 'refrigerators', sub: 'single-door-fridge', label: 'Single Door', type: 'Single Door', img: IMG.fridgeSingle, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
+  {
+    category: 'refrigerators', sub: 'single-door-fridge', label: 'Single Door', type: 'Single Door', img: IMG.fridgeSingle, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 180, l: '180L' }, { v: 190, l: '190L' }, { v: 200, l: '200L' }],
     brands: ['LG', 'Samsung', 'Whirlpool', 'Haier', 'Godrej', 'Panasonic', 'Voltas Beko'],
-    features: ['Direct cool', 'Honeycomb moisture lock', 'Large crisper', 'Anti-bacterial gasket', 'Insulated capillary'] },
-  { category: 'refrigerators', sub: 'double-door-fridge', label: 'Double Door', type: 'Double Door (Frost Free)', img: IMG.fridgeDouble, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
+    features: ['Direct cool', 'Honeycomb moisture lock', 'Large crisper', 'Anti-bacterial gasket', 'Insulated capillary']
+  },
+  {
+    category: 'refrigerators', sub: 'double-door-fridge', label: 'Double Door', type: 'Double Door (Frost Free)', img: IMG.fridgeDouble, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 240, l: '240L' }, { v: 260, l: '260L' }, { v: 300, l: '300L' }],
     brands: ['LG', 'Samsung', 'Whirlpool', 'Haier', 'Godrej', 'Panasonic', 'Voltas Beko'],
-    features: ['Frost free', 'Multi air flow', 'Smart inverter compressor', 'Large vegetable box', 'Humidity controller'] },
-  { category: 'refrigerators', sub: 'triple-door-fridge', label: 'Triple Door', type: 'Triple Door', img: IMG.fridgeTriple, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
+    features: ['Frost free', 'Multi air flow', 'Smart inverter compressor', 'Large vegetable box', 'Humidity controller']
+  },
+  {
+    category: 'refrigerators', sub: 'triple-door-fridge', label: 'Triple Door', type: 'Triple Door', img: IMG.fridgeTriple, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 300, l: '300L' }, { v: 350, l: '350L' }],
     brands: ['LG', 'Samsung', 'Whirlpool', 'Haier'],
-    features: ['Triple-zone cooling', 'Independent compartments', 'Smart inverter', 'Energy efficient', 'Toughened glass shelves'] },
-  { category: 'refrigerators', sub: 'side-by-side-fridge', label: 'Side by Side', type: 'Side-by-Side', img: IMG.fridgeSideBySide, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
+    features: ['Triple-zone cooling', 'Independent compartments', 'Smart inverter', 'Energy efficient', 'Toughened glass shelves']
+  },
+  {
+    category: 'refrigerators', sub: 'side-by-side-fridge', label: 'Side by Side', type: 'Side-by-Side', img: IMG.fridgeSideBySide, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 500, l: '500L' }, { v: 600, l: '600L' }],
     brands: ['LG', 'Samsung', 'Whirlpool', 'Haier'],
-    features: ['Side-by-side doors', 'Water & ice dispenser', 'Smart diagnosis', 'Wide storage', 'Frost free'] },
-  { category: 'refrigerators', sub: 'french-door-fridge', label: 'French Door', type: 'French Door', img: IMG.fridgeFrench, img2: IMG.fridgeDouble, energy: '5 Star', warranty: '1 Year',
+    features: ['Side-by-side doors', 'Water & ice dispenser', 'Smart diagnosis', 'Wide storage', 'Frost free']
+  },
+  {
+    category: 'refrigerators', sub: 'french-door-fridge', label: 'French Door', type: 'French Door', img: IMG.fridgeFrench, img2: IMG.fridgeDouble, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 600, l: 'Premium Refrigerator' }],
     brands: ['LG', 'Samsung', 'Whirlpool'],
-    features: ['Multi-door design', 'InstaView panel', 'Linear inverter', 'UVnano dispenser', 'Smart ThinQ'] },
-  { category: 'refrigerators', sub: 'mini-fridge', label: 'Mini Refrigerator', type: 'Mini Refrigerator', img: IMG.fridgeSingle, img2: IMG.fridgeSingle, energy: '4 Star', warranty: '1 Year',
+    features: ['Multi-door design', 'InstaView panel', 'Linear inverter', 'UVnano dispenser', 'Smart ThinQ']
+  },
+  {
+    category: 'refrigerators', sub: 'mini-fridge', label: 'Mini Refrigerator', type: 'Mini Refrigerator', img: IMG.fridgeSingle, img2: IMG.fridgeSingle, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 45, l: '45L' }, { v: 90, l: '90L' }],
     brands: ['LG', 'Samsung', 'Haier', 'Godrej', 'Whirlpool'],
-    features: ['Compact size', 'Cooling retention', 'Low power', 'Portable', 'Toughened glass shelf'] },
-  { category: 'refrigerators', sub: 'deep-freezer', label: 'Deep Freezer', type: 'Deep Freezer', img: IMG.fridgeDouble, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
+    features: ['Compact size', 'Cooling retention', 'Low power', 'Portable', 'Toughened glass shelf']
+  },
+  {
+    category: 'refrigerators', sub: 'deep-freezer', label: 'Deep Freezer', type: 'Deep Freezer', img: IMG.fridgeDouble, img2: IMG.fridgeDouble, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 300, l: 'Horizontal Freezer' }, { v: 500, l: 'Vertical Freezer' }],
     brands: ['Whirlpool', 'Haier', 'Godrej', 'Voltas Beko'],
-    features: ['Fast freeze', 'Heavy-duty compressor', 'Lock & key', 'PUF insulation', 'Wide temperature range'] },
-  { category: 'refrigerators', sub: 'commercial-fridge', label: 'Commercial Refrigerator', type: 'Commercial Refrigerator', img: IMG.fridgeDouble, img2: IMG.fridgeDouble, energy: '3 Star', warranty: '1 Year',
+    features: ['Fast freeze', 'Heavy-duty compressor', 'Lock & key', 'PUF insulation', 'Wide temperature range']
+  },
+  {
+    category: 'refrigerators', sub: 'commercial-fridge', label: 'Commercial Refrigerator', type: 'Commercial Refrigerator', img: IMG.fridgeDouble, img2: IMG.fridgeDouble, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 350, l: 'Display Cooler' }, { v: 400, l: 'Beverage Cooler' }],
     brands: ['Whirlpool', 'Haier', 'Godrej', 'Voltas Beko'],
-    features: ['Glass display', 'Bright LED lighting', 'Lockable', 'Continuous cooling', 'Energy-efficient'] },
+    features: ['Glass display', 'Bright LED lighting', 'Lockable', 'Continuous cooling', 'Energy-efficient']
+  },
 
   /* ===== 5. Inverters ===== */
-  { category: 'inverters', sub: 'home-inverter', label: 'Home Inverter', type: 'Home Inverter', img: IMG.inverter, img2: IMG.inverter, energy: '4 Star', warranty: '2 Years',
+  {
+    category: 'inverters', sub: 'home-inverter', label: 'Home Inverter', type: 'Home Inverter', img: IMG.inverter, img2: IMG.inverter, energy: '4 Star', warranty: '2 Years',
     caps: [{ v: 600, l: '600VA' }, { v: 900, l: '900VA' }, { v: 1100, l: '1100VA' }, { v: 1500, l: '1500VA' }, { v: 2000, l: '2000VA' }],
     brands: ['Luminous', 'Microtek', 'Exide', 'Livguard', 'Amaron', 'V-Guard'],
-    features: ['Pure sine wave output', 'DSP-based design', 'Smart overload protection', 'LCD display', 'Bypass switch'] },
-  { category: 'inverters', sub: 'pure-sine-wave-inverter', label: 'Pure Sine Wave', type: 'Pure Sine Wave Inverter', img: IMG.inverter, img2: IMG.inverter, energy: '5 Star', warranty: '2 Years',
+    features: ['Pure sine wave output', 'DSP-based design', 'Smart overload protection', 'LCD display', 'Bypass switch']
+  },
+  {
+    category: 'inverters', sub: 'pure-sine-wave-inverter', label: 'Pure Sine Wave', type: 'Pure Sine Wave Inverter', img: IMG.inverter, img2: IMG.inverter, energy: '5 Star', warranty: '2 Years',
     caps: [{ v: 1100, l: '1100VA' }, { v: 1500, l: '1500VA' }],
     brands: ['Luminous', 'Microtek', 'Exide', 'Livguard', 'Amaron', 'V-Guard'],
-    features: ['Pure sine wave', 'Low harmonic distortion', 'Smart charging', 'MCB protection', 'Digital display'] },
-  { category: 'inverters', sub: 'square-wave-inverter', label: 'Square Wave', type: 'Square Wave Inverter', img: IMG.inverter, img2: IMG.inverter, energy: '3 Star', warranty: '1 Year',
+    features: ['Pure sine wave', 'Low harmonic distortion', 'Smart charging', 'MCB protection', 'Digital display']
+  },
+  {
+    category: 'inverters', sub: 'square-wave-inverter', label: 'Square Wave', type: 'Square Wave Inverter', img: IMG.inverter, img2: IMG.inverter, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 800, l: 'Budget Inverter' }],
     brands: ['Luminous', 'Microtek', 'V-Guard'],
-    features: ['Affordable pricing', 'Basic protection', 'LED indicators', 'Compact body', 'Easy to install'] },
-  { category: 'inverters', sub: 'solar-inverter', label: 'Solar Inverter', type: 'Solar Inverter', img: IMG.inverter, img2: IMG.inverter, energy: '5 Star', warranty: '5 Years',
+    features: ['Affordable pricing', 'Basic protection', 'LED indicators', 'Compact body', 'Easy to install']
+  },
+  {
+    category: 'inverters', sub: 'solar-inverter', label: 'Solar Inverter', type: 'Solar Inverter', img: IMG.inverter, img2: IMG.inverter, energy: '5 Star', warranty: '5 Years',
     caps: [{ v: 3000, l: 'Hybrid Solar' }, { v: 5000, l: 'Off Grid' }],
     brands: ['Luminous', 'Microtek', 'Exide', 'Livguard', 'V-Guard'],
-    features: ['MPPT charger', 'Mobile monitoring', 'Zero grid export', 'IP65 protection', 'Long life cycle'] },
-  { category: 'inverters', sub: 'inverter-battery', label: 'Inverter Battery', type: 'Inverter Battery', img: IMG.inverter, img2: IMG.inverter, energy: '4 Star', warranty: '3 Years',
+    features: ['MPPT charger', 'Mobile monitoring', 'Zero grid export', 'IP65 protection', 'Long life cycle']
+  },
+  {
+    category: 'inverters', sub: 'inverter-battery', label: 'Inverter Battery', type: 'Inverter Battery', img: IMG.inverter, img2: IMG.inverter, energy: '4 Star', warranty: '3 Years',
     caps: [{ v: 150, l: 'Tall Tubular' }, { v: 220, l: 'Flat Plate' }, { v: 100, l: 'Lithium' }],
     brands: ['Luminous', 'Exide', 'Amaron', 'Livguard'],
-    features: ['Long backup', 'Fast charging', 'Low maintenance', 'Tubular plates', 'Spill-proof design'] },
-  { category: 'inverters', sub: 'ups', label: 'UPS', type: 'UPS', img: IMG.inverterPortable, img2: IMG.inverterPortable, energy: '4 Star', warranty: '2 Years',
+    features: ['Long backup', 'Fast charging', 'Low maintenance', 'Tubular plates', 'Spill-proof design']
+  },
+  {
+    category: 'inverters', sub: 'ups', label: 'UPS', type: 'UPS', img: IMG.inverterPortable, img2: IMG.inverterPortable, energy: '4 Star', warranty: '2 Years',
     caps: [{ v: 600, l: 'Home UPS' }, { v: 1000, l: 'Office UPS' }],
     brands: ['Microtek', 'Luminous', 'V-Guard'],
-    features: ['Zero transfer time', 'Surge protection', 'Smart battery management', 'Compact tower', 'LCD display'] },
+    features: ['Zero transfer time', 'Surge protection', 'Smart battery management', 'Compact tower', 'LCD display']
+  },
 
   /* ===== 6. Geysers ===== */
-  { category: 'geysers', sub: 'instant-geyser', label: 'Instant Geyser', type: 'Instant Water Heater', img: IMG.geyser, img2: IMG.geyserStorage, energy: '5 Star', warranty: '2 Years',
+  {
+    category: 'geysers', sub: 'instant-geyser', label: 'Instant Geyser', type: 'Instant Water Heater', img: IMG.geyser, img2: IMG.geyserStorage, energy: '5 Star', warranty: '2 Years',
     caps: [{ v: 1, l: '1L' }, { v: 2, l: '2L' }, { v: 3, l: '3L' }, { v: 5, l: '5L' }],
     brands: ['AO Smith', 'Havells', 'Bajaj', 'Racold', 'Crompton', 'V-Guard'],
-    features: ['Instant heating', 'Copper element', 'LED indicator', 'Auto cut-off', 'Rust-proof'] },
-  { category: 'geysers', sub: 'storage-geyser', label: 'Storage Geyser', type: 'Storage Water Heater', img: IMG.geyserStorage, img2: IMG.geyserStorage, energy: '5 Star', warranty: '5 Years',
+    features: ['Instant heating', 'Copper element', 'LED indicator', 'Auto cut-off', 'Rust-proof']
+  },
+  {
+    category: 'geysers', sub: 'storage-geyser', label: 'Storage Geyser', type: 'Storage Water Heater', img: IMG.geyserStorage, img2: IMG.geyserStorage, energy: '5 Star', warranty: '5 Years',
     caps: [{ v: 10, l: '10L' }, { v: 15, l: '15L' }, { v: 25, l: '25L' }, { v: 35, l: '35L' }],
     brands: ['AO Smith', 'Havells', 'Bajaj', 'Racold', 'Crompton', 'V-Guard'],
-    features: ['PUF insulation', 'Adjustable thermostat', 'Multi-function valve', 'Blue glass-lined tank', 'Anti-siphon'] },
-  { category: 'geysers', sub: 'gas-geyser', label: 'Gas Geyser', type: 'Gas Water Heater', img: IMG.geyser, img2: IMG.geyserStorage, energy: '4 Star', warranty: '2 Years',
+    features: ['PUF insulation', 'Adjustable thermostat', 'Multi-function valve', 'Blue glass-lined tank', 'Anti-siphon']
+  },
+  {
+    category: 'geysers', sub: 'gas-geyser', label: 'Gas Geyser', type: 'Gas Water Heater', img: IMG.geyser, img2: IMG.geyserStorage, energy: '4 Star', warranty: '2 Years',
     caps: [{ v: 6, l: '6L' }],
     brands: ['AO Smith', 'Bajaj', 'Havells', 'V-Guard'],
-    features: ['LPG compatibility', 'Auto ignition', 'Copper heat exchanger', 'Safety valve', 'Compact'] },
-  { category: 'geysers', sub: 'solar-water-heater', label: 'Solar Water Heater', type: 'Solar Water Heater', img: IMG.geyserStorage, img2: IMG.geyserStorage, energy: '5 Star', warranty: '5 Years',
+    features: ['LPG compatibility', 'Auto ignition', 'Copper heat exchanger', 'Safety valve', 'Compact']
+  },
+  {
+    category: 'geysers', sub: 'solar-water-heater', label: 'Solar Water Heater', type: 'Solar Water Heater', img: IMG.geyserStorage, img2: IMG.geyserStorage, energy: '5 Star', warranty: '5 Years',
     caps: [{ v: 200, l: '200L' }],
     brands: ['AO Smith', 'Havells', 'Racold', 'V-Guard'],
-    features: ['ETC collectors', 'Vacuum tube tech', 'Zero electricity cost', 'Eco-friendly', 'Installation charges applicable'] },
-  { category: 'geysers', sub: 'smart-geyser', label: 'Smart Geyser', type: 'Smart Water Heater', img: IMG.geyserStorage, img2: IMG.geyserStorage, energy: '5 Star', warranty: '5 Years',
+    features: ['ETC collectors', 'Vacuum tube tech', 'Zero electricity cost', 'Eco-friendly', 'Installation charges applicable']
+  },
+  {
+    category: 'geysers', sub: 'smart-geyser', label: 'Smart Geyser', type: 'Smart Water Heater', img: IMG.geyserStorage, img2: IMG.geyserStorage, energy: '5 Star', warranty: '5 Years',
     caps: [{ v: 15, l: '15L' }, { v: 25, l: '25L' }],
     brands: ['AO Smith', 'Havells', 'Racold', 'V-Guard'],
-    features: ['Wi-Fi enabled', 'Mobile app', 'Voice assistant', 'Auto scheduling', 'Energy tracker'] },
+    features: ['Wi-Fi enabled', 'Mobile app', 'Voice assistant', 'Auto scheduling', 'Energy tracker']
+  },
 
   /* ===== 7. Water Purifiers ===== */
-  { category: 'water-purifiers', sub: 'ro-purifier', label: 'RO Water Purifier', type: 'RO Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '5 Star', warranty: '1 Year',
+  {
+    category: 'water-purifiers', sub: 'ro-purifier', label: 'RO Water Purifier', type: 'RO Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 8, l: 'RO + UV' }, { v: 10, l: 'RO + UV + UF' }],
     brands: ['Kent', 'Aquaguard', 'Livpure', 'AO Smith', 'Pureit', 'Blue Star'],
-    features: ['Multi-stage purification', 'TDS controller', 'Mineral guard', 'UV sterilization', 'UF filter'] },
-  { category: 'water-purifiers', sub: 'uv-purifier', label: 'UV Purifier', type: 'UV Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '5 Star', warranty: '1 Year',
+    features: ['Multi-stage purification', 'TDS controller', 'Mineral guard', 'UV sterilization', 'UF filter']
+  },
+  {
+    category: 'water-purifiers', sub: 'uv-purifier', label: 'UV Purifier', type: 'UV Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 8, l: 'UV' }],
     brands: ['Kent', 'Aquaguard', 'Livpure', 'Pureit', 'Blue Star'],
-    features: ['UV-C LED', 'Chemical-free', 'Municipal water compatible', 'Compact', 'Auto shut-off'] },
-  { category: 'water-purifiers', sub: 'uf-purifier', label: 'UF Purifier', type: 'UF Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '4 Star', warranty: '1 Year',
+    features: ['UV-C LED', 'Chemical-free', 'Municipal water compatible', 'Compact', 'Auto shut-off']
+  },
+  {
+    category: 'water-purifiers', sub: 'uf-purifier', label: 'UF Purifier', type: 'UF Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 10, l: 'UF' }],
     brands: ['Kent', 'Aquaguard', 'Livpure', 'Pureit', 'Blue Star'],
-    features: ['UF membrane', 'No electricity', 'Sediment filter', 'Taste enhancer', 'Compact'] },
-  { category: 'water-purifiers', sub: 'alkaline-copper-purifier', label: 'Alkaline / Copper Purifier', type: 'Alkaline / Copper Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '5 Star', warranty: '1 Year',
+    features: ['UF membrane', 'No electricity', 'Sediment filter', 'Taste enhancer', 'Compact']
+  },
+  {
+    category: 'water-purifiers', sub: 'alkaline-copper-purifier', label: 'Alkaline / Copper Purifier', type: 'Alkaline / Copper Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 10, l: 'Alkaline' }, { v: 12, l: 'Copper' }],
     brands: ['Kent', 'Aquaguard', 'Livpure', 'AO Smith', 'Pureit'],
-    features: ['Alkaline booster', 'Copper + RO', 'Revitalizer', 'Mineral cartridge', 'pH balance'] },
-  { category: 'water-purifiers', sub: 'smart-purifier', label: 'Smart Purifier', type: 'Smart Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '5 Star', warranty: '1 Year',
+    features: ['Alkaline booster', 'Copper + RO', 'Revitalizer', 'Mineral cartridge', 'pH balance']
+  },
+  {
+    category: 'water-purifiers', sub: 'smart-purifier', label: 'Smart Purifier', type: 'Smart Water Purifier', img: IMG.purifier, img2: IMG.purifier, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 12, l: 'Smart' }],
     brands: ['Kent', 'Aquaguard', 'AO Smith', 'Pureit'],
-    features: ['Wi-Fi enabled', 'App integration', 'Filter change alert', 'TDS display', 'IoT ready'] },
-  { category: 'water-purifiers', sub: 'commercial-ro', label: 'Commercial RO Plant', type: 'Commercial RO Plant', img: IMG.purifier, img2: IMG.purifier, energy: '4 Star', warranty: '1 Year',
+    features: ['Wi-Fi enabled', 'App integration', 'Filter change alert', 'TDS display', 'IoT ready']
+  },
+  {
+    category: 'water-purifiers', sub: 'commercial-ro', label: 'Commercial RO Plant', type: 'Commercial RO Plant', img: IMG.purifier, img2: IMG.purifier, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 250, l: '250 LPH' }],
     brands: ['Kent', 'Aquaguard', 'Livpure', 'AO Smith', 'Blue Star'],
-    features: ['High output', 'Multi-stage filtration', 'Stainless body', 'Auto backwash', 'Industrial pump'] },
-  { category: 'water-purifiers', sub: 'water-dispenser', label: 'Water Dispenser', type: 'Water Dispenser', img: IMG.purifier, img2: IMG.purifier, energy: '4 Star', warranty: '1 Year',
+    features: ['High output', 'Multi-stage filtration', 'Stainless body', 'Auto backwash', 'Industrial pump']
+  },
+  {
+    category: 'water-purifiers', sub: 'water-dispenser', label: 'Water Dispenser', type: 'Water Dispenser', img: IMG.purifier, img2: IMG.purifier, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 5, l: 'Hot & Cold' }, { v: 5, l: 'Bottom Loading' }],
     brands: ['AO Smith', 'Kent', 'Aquaguard', 'Blue Star'],
-    features: ['Hot and cold taps', 'Child lock', 'Bottom-loading design', 'Removable drip tray', 'Eco mode'] },
+    features: ['Hot and cold taps', 'Child lock', 'Bottom-loading design', 'Removable drip tray', 'Eco mode']
+  },
 
   /* ===== 8. Microwave & Ovens ===== */
-  { category: 'microwaves-ovens', sub: 'solo-microwave', label: 'Solo Microwave', type: 'Solo Microwave', img: IMG.microwave, img2: IMG.microwave, energy: '4 Star', warranty: '1 Year',
+  {
+    category: 'microwaves-ovens', sub: 'solo-microwave', label: 'Solo Microwave', type: 'Solo Microwave', img: IMG.microwave, img2: IMG.microwave, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 20, l: '20L' }, { v: 23, l: '23L' }],
     brands: ['LG', 'IFB', 'Samsung', 'Panasonic', 'Morphy Richards', 'Bajaj'],
-    features: ['Reheat & defrost', '5 power levels', 'Mechanical knob', 'Anti-bacterial cavity', 'Child lock'] },
-  { category: 'microwaves-ovens', sub: 'grill-microwave', label: 'Grill Microwave', type: 'Grill Microwave', img: IMG.microwave, img2: IMG.microwave, energy: '4 Star', warranty: '1 Year',
+    features: ['Reheat & defrost', '5 power levels', 'Mechanical knob', 'Anti-bacterial cavity', 'Child lock']
+  },
+  {
+    category: 'microwaves-ovens', sub: 'grill-microwave', label: 'Grill Microwave', type: 'Grill Microwave', img: IMG.microwave, img2: IMG.microwave, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 25, l: '25L' }, { v: 28, l: '28L' }],
     brands: ['LG', 'IFB', 'Samsung', 'Panasonic', 'Bajaj'],
-    features: ['Grill rack', 'Combination cooking', 'Auto cook menus', 'Tactile buttons', 'Stainless interior'] },
-  { category: 'microwaves-ovens', sub: 'convection-microwave', label: 'Convection Microwave', type: 'Convection Microwave', img: IMG.microwave, img2: IMG.microwave, energy: '5 Star', warranty: '1 Year',
+    features: ['Grill rack', 'Combination cooking', 'Auto cook menus', 'Tactile buttons', 'Stainless interior']
+  },
+  {
+    category: 'microwaves-ovens', sub: 'convection-microwave', label: 'Convection Microwave', type: 'Convection Microwave', img: IMG.microwave, img2: IMG.microwave, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 28, l: '28L' }, { v: 32, l: '32L' }],
     brands: ['LG', 'IFB', 'Samsung', 'Panasonic', 'Morphy Richards', 'Bajaj'],
-    features: ['Convection + grill + microwave', 'Auto cook menus', 'Tact + jog dial', 'Steam clean', 'Multi-stage'] },
-  { category: 'microwaves-ovens', sub: 'otg-oven', label: 'OTG Oven', type: 'OTG Oven', img: IMG.microwave, img2: IMG.microwave, energy: '4 Star', warranty: '1 Year',
+    features: ['Convection + grill + microwave', 'Auto cook menus', 'Tact + jog dial', 'Steam clean', 'Multi-stage']
+  },
+  {
+    category: 'microwaves-ovens', sub: 'otg-oven', label: 'OTG Oven', type: 'OTG Oven', img: IMG.microwave, img2: IMG.microwave, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 19, l: '19L' }, { v: 30, l: '30L' }, { v: 42, l: '42L' }, { v: 60, l: '60L' }],
     brands: ['Morphy Richards', 'Bajaj', 'Philips', 'Panasonic', 'LG', 'IFB'],
-    features: ['Toast, grill, bake', 'Rotisserie', 'Accessories included', 'Temperature control', 'Stay-on timer'] },
-  { category: 'microwaves-ovens', sub: 'built-in-oven', label: 'Built-in Oven', type: 'Electric Built-in Oven', img: IMG.microwave, img2: IMG.microwave, energy: '5 Star', warranty: '2 Years',
+    features: ['Toast, grill, bake', 'Rotisserie', 'Accessories included', 'Temperature control', 'Stay-on timer']
+  },
+  {
+    category: 'microwaves-ovens', sub: 'built-in-oven', label: 'Built-in Oven', type: 'Electric Built-in Oven', img: IMG.microwave, img2: IMG.microwave, energy: '5 Star', warranty: '2 Years',
     caps: [{ v: 60, l: '60L' }],
     brands: ['LG', 'IFB', 'Samsung', 'Bosch'],
-    features: ['Convection heating', 'Multi-rack', 'Air-fry ready', 'Self-cleaning', 'Triple-glazed door'] },
-  { category: 'microwaves-ovens', sub: 'air-fryer-oven', label: 'Air Fryer Oven', type: 'Air Fryer Oven', img: IMG.microwave, img2: IMG.microwave, energy: '4 Star', warranty: '1 Year',
+    features: ['Convection heating', 'Multi-rack', 'Air-fry ready', 'Self-cleaning', 'Triple-glazed door']
+  },
+  {
+    category: 'microwaves-ovens', sub: 'air-fryer-oven', label: 'Air Fryer Oven', type: 'Air Fryer Oven', img: IMG.microwave, img2: IMG.microwave, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 25, l: '25L' }],
     brands: ['Philips', 'Morphy Richards', 'Bajaj', 'Havells', 'Prestige'],
-    features: ['Rapid air technology', 'Oil-free frying', 'Digital presets', 'Non-stick basket', 'Cool-touch handle'] },
+    features: ['Rapid air technology', 'Oil-free frying', 'Digital presets', 'Non-stick basket', 'Cool-touch handle']
+  },
 
   /* ===== 9. Room Heaters ===== */
-  { category: 'room-heaters', sub: 'fan-heater', label: 'Fan Heater', type: 'Fan Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
+  {
+    category: 'room-heaters', sub: 'fan-heater', label: 'Fan Heater', type: 'Fan Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2000W' }],
     brands: ['Usha', 'Havells', 'Bajaj', 'Orient', 'Morphy Richards', 'Crompton'],
-    features: ['Quick heat-up', 'Cool/warm/hot settings', 'Built-in thermostat', 'Tip-over cut-off', 'Portable handle'] },
-  { category: 'room-heaters', sub: 'quartz-heater', label: 'Quartz Heater', type: 'Quartz Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
+    features: ['Quick heat-up', 'Cool/warm/hot settings', 'Built-in thermostat', 'Tip-over cut-off', 'Portable handle']
+  },
+  {
+    category: 'room-heaters', sub: 'quartz-heater', label: 'Quartz Heater', type: 'Quartz Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2000W' }],
     brands: ['Usha', 'Bajaj', 'Orient', 'Havells'],
-    features: ['Quartz tubes', 'Instant warmth', 'Two heat settings', 'Tip-over switch', 'Safe-touch grille'] },
-  { category: 'room-heaters', sub: 'halogen-heater', label: 'Halogen Heater', type: 'Halogen Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
+    features: ['Quartz tubes', 'Instant warmth', 'Two heat settings', 'Tip-over switch', 'Safe-touch grille']
+  },
+  {
+    category: 'room-heaters', sub: 'halogen-heater', label: 'Halogen Heater', type: 'Halogen Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 3, l: '3-Rod' }],
     brands: ['Usha', 'Bajaj', 'Orient', 'Morphy Richards'],
-    features: ['Halogen tubes', 'Three heat settings', 'Oscillating', 'Tip-over safety', 'Silent'] },
-  { category: 'room-heaters', sub: 'oil-filled-radiator', label: 'Oil Filled Radiator', type: 'Oil Filled Radiator', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '2 Years',
+    features: ['Halogen tubes', 'Three heat settings', 'Oscillating', 'Tip-over safety', 'Silent']
+  },
+  {
+    category: 'room-heaters', sub: 'oil-filled-radiator', label: 'Oil Filled Radiator', type: 'Oil Filled Radiator', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '2 Years',
     caps: [{ v: 9, l: '9 Fin' }, { v: 11, l: '11 Fin' }],
     brands: ['Usha', 'Havells', 'Bajaj', 'Morphy Richards', 'Crompton'],
-    features: ['Fin-style design', 'Thermostat control', 'Castor wheels', 'PTC option', 'Silent'] },
-  { category: 'room-heaters', sub: 'ptc-heater', label: 'PTC Heater', type: 'PTC Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
+    features: ['Fin-style design', 'Thermostat control', 'Castor wheels', 'PTC option', 'Silent']
+  },
+  {
+    category: 'room-heaters', sub: 'ptc-heater', label: 'PTC Heater', type: 'PTC Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2000W' }],
     brands: ['Havells', 'Usha', 'Bajaj', 'Morphy Richards'],
-    features: ['PTC ceramic element', 'Fast heating', 'Auto tip-over', 'Overheat protection', 'Compact'] },
-  { category: 'room-heaters', sub: 'blower-heater', label: 'Blower Heater', type: 'Blower Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
+    features: ['PTC ceramic element', 'Fast heating', 'Auto tip-over', 'Overheat protection', 'Compact']
+  },
+  {
+    category: 'room-heaters', sub: 'blower-heater', label: 'Blower Heater', type: 'Blower Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2000W' }],
     brands: ['Usha', 'Bajaj', 'Havells', 'Crompton'],
-    features: ['Powerful blower', 'Forced-air heating', 'Multiple heat settings', 'Overheat safety', 'Sturdy body'] },
-  { category: 'room-heaters', sub: 'smart-heater', label: 'Smart Heater', type: 'Smart Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
+    features: ['Powerful blower', 'Forced-air heating', 'Multiple heat settings', 'Overheat safety', 'Sturdy body']
+  },
+  {
+    category: 'room-heaters', sub: 'smart-heater', label: 'Smart Heater', type: 'Smart Heater', img: IMG.heater, img2: IMG.heater, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 2, l: 'Smart 2000W' }],
     brands: ['Havells', 'Morphy Richards', 'Bajaj', 'Usha'],
-    features: ['Wi-Fi enabled', 'App control', 'Voice compatible', 'Eco mode', 'Programmable'] },
-  { category: 'room-heaters', sub: 'industrial-heater', label: 'Industrial Heater', type: 'Industrial Heater', img: IMG.heater, img2: IMG.heater, energy: '3 Star', warranty: '1 Year',
+    features: ['Wi-Fi enabled', 'App control', 'Voice compatible', 'Eco mode', 'Programmable']
+  },
+  {
+    category: 'room-heaters', sub: 'industrial-heater', label: 'Industrial Heater', type: 'Industrial Heater', img: IMG.heater, img2: IMG.heater, energy: '3 Star', warranty: '1 Year',
     caps: [{ v: 5, l: '5kW' }],
     brands: ['Bajaj', 'Usha', 'Morphy Richards'],
-    features: ['High CFM', 'Industrial-grade motor', 'Tough body', 'Heavy wheels', 'Continuous duty'] },
+    features: ['High CFM', 'Industrial-grade motor', 'Tough body', 'Heavy wheels', 'Continuous duty']
+  },
 
   /* ===== 10. Induction Cooktops ===== */
-  { category: 'induction-cooktops', sub: 'single-induction', label: 'Single Burner', type: 'Single Burner Induction', img: IMG.induction, img2: IMG.induction, energy: '5 Star', warranty: '1 Year',
+  {
+    category: 'induction-cooktops', sub: 'single-induction', label: 'Single Burner', type: 'Single Burner Induction', img: IMG.induction, img2: IMG.induction, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 1200, l: '1200W' }, { v: 1600, l: '1600W' }, { v: 2000, l: '2000W' }],
     brands: ['Philips', 'Prestige', 'Pigeon', 'Havells', 'Usha', 'Bajaj', 'Lifelong'],
-    features: ['Push-button controls', 'Indian menu options', 'Auto voltage regulator', 'Crystal glass top', 'Cool-touch'] },
-  { category: 'induction-cooktops', sub: 'double-induction', label: 'Double Induction', type: 'Double Induction Cooktop', img: IMG.induction, img2: IMG.induction, energy: '5 Star', warranty: '1 Year',
+    features: ['Push-button controls', 'Indian menu options', 'Auto voltage regulator', 'Crystal glass top', 'Cool-touch']
+  },
+  {
+    category: 'induction-cooktops', sub: 'double-induction', label: 'Double Induction', type: 'Double Induction Cooktop', img: IMG.induction, img2: IMG.induction, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2000W + 2000W' }],
     brands: ['Prestige', 'Pigeon', 'Philips', 'Havells'],
-    features: ['Two burners', 'Independent controls', 'Auto timer', 'Feather-touch panel', 'Dual crystal glass'] },
-  { category: 'induction-cooktops', sub: 'infrared-cooktop', label: 'Infrared Cooktop', type: 'Infrared Cooktop', img: IMG.induction, img2: IMG.induction, energy: '4 Star', warranty: '1 Year',
+    features: ['Two burners', 'Independent controls', 'Auto timer', 'Feather-touch panel', 'Dual crystal glass']
+  },
+  {
+    category: 'induction-cooktops', sub: 'infrared-cooktop', label: 'Infrared Cooktop', type: 'Infrared Cooktop', img: IMG.induction, img2: IMG.induction, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2000W' }],
     brands: ['Bajaj', 'Prestige', 'Pigeon', 'Philips'],
-    features: ['Any utensil', 'High-temperature', 'Cool-touch body', 'Variable heat', 'Easy clean'] },
-  { category: 'induction-cooktops', sub: 'built-in-induction', label: 'Built-in Induction', type: 'Built-in Induction', img: IMG.induction, img2: IMG.induction, energy: '5 Star', warranty: '2 Years',
+    features: ['Any utensil', 'High-temperature', 'Cool-touch body', 'Variable heat', 'Easy clean']
+  },
+  {
+    category: 'induction-cooktops', sub: 'built-in-induction', label: 'Built-in Induction', type: 'Built-in Induction', img: IMG.induction, img2: IMG.induction, energy: '5 Star', warranty: '2 Years',
     caps: [{ v: 4, l: '4 Burner' }],
     brands: ['Faber', 'Elica', 'Bosch', 'Havells'],
-    features: ['Built-in design', 'Vitreous ceramic top', 'Auto heat-up', 'Touch slider', 'Child lock'] },
-  { category: 'induction-cooktops', sub: 'commercial-induction', label: 'Commercial Induction', type: 'Commercial Induction', img: IMG.induction, img2: IMG.induction, energy: '4 Star', warranty: '1 Year',
+    features: ['Built-in design', 'Vitreous ceramic top', 'Auto heat-up', 'Touch slider', 'Child lock']
+  },
+  {
+    category: 'induction-cooktops', sub: 'commercial-induction', label: 'Commercial Induction', type: 'Commercial Induction', img: IMG.induction, img2: IMG.induction, energy: '4 Star', warranty: '1 Year',
     caps: [{ v: 3, l: '3000W' }],
     brands: ['Bajaj', 'Prestige', 'Pigeon'],
-    features: ['Restaurant-grade', 'Heavy-duty coil', 'Continuous use', 'Stainless body', 'High durability'] },
-  { category: 'induction-cooktops', sub: 'smart-induction', label: 'Smart Induction', type: 'Smart Induction', img: IMG.induction, img2: IMG.induction, energy: '5 Star', warranty: '1 Year',
+    features: ['Restaurant-grade', 'Heavy-duty coil', 'Continuous use', 'Stainless body', 'High durability']
+  },
+  {
+    category: 'induction-cooktops', sub: 'smart-induction', label: 'Smart Induction', type: 'Smart Induction', img: IMG.induction, img2: IMG.induction, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 2, l: '2000W' }],
     brands: ['Philips', 'Havells', 'Prestige', 'Bajaj'],
-    features: ['App connectivity', 'Voice assistant', 'Recipe library', 'Auto weight sensing', 'IoT enabled'] },
+    features: ['App connectivity', 'Voice assistant', 'Recipe library', 'Auto weight sensing', 'IoT enabled']
+  },
 ];
 
 /* ===========================================================================
@@ -973,8 +1097,8 @@ function buildProducts(): Product[] {
           const monthly = oneMo
             ? oneMo.price
             : pkg4
-            ? Math.round(pkg4.price / pkg4.durationMonths / 50) * 50
-            : 1500;
+              ? Math.round(pkg4.price / pkg4.durationMonths / 50) * 50
+              : 1500;
 
           const quarterly = pkg4 ? pkg4.price : monthly * 3;
           const halfYearly = pkg6 ? pkg6.price : Math.round(monthly * 6 * 0.9);
